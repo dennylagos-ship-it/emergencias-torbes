@@ -546,7 +546,7 @@ export const AgencyDashboard: React.FC = () => {
                   Mapa en vivo · {agencyConfig.shortName}
                 </span>
                 <a
-                  href={`/#sala-situacional?agency=${activeAgency}`}
+                  href={`#sala-situacional?agency=${activeAgency}`}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-amber-400 hover:bg-slate-700"

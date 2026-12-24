@@ -619,8 +619,8 @@ export const SupervisorDashboard: React.FC = () => {
                 <a
                   href={
                     effectiveScope === 'all'
-                      ? '/#sala-situacional'
-                      : `/#sala-situacional?agency=${effectiveScope}`
+                      ? '#sala-situacional'
+                      : `#sala-situacional?agency=${effectiveScope}`
                   }
                   target="_blank"
                   rel="noreferrer"

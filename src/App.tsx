@@ -43,7 +43,7 @@ export function App() {
           <div className="flex items-center gap-2.5">
             <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-0.5 shadow-sm">
               <img
-                src="/logos/emergencias_torbes_icon.png"
+                src={`${import.meta.env.BASE_URL}logos/emergencias_torbes_icon.png`}
                 alt="Emergencias Torbes"
                 className="h-full w-full object-contain"
               />

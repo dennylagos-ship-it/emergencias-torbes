@@ -4,6 +4,9 @@
 
 # Emergencias Torbes — Sistema de Alerta Temprana y Despacho Directo
 
+> **Demo interactiva en línea (GitHub Pages):** https://dennylagos-ship-it.github.io/emergencias-torbes/
+> *(Funciona 100% interactiva y sincronizada en tiempo real entre pestañas del navegador).*
+
 Aplicación Web Progresiva (**PWA**) en tiempo real diseñada para el **Municipio Torbes (Estado Táchira, Venezuela)**, que permite a los ciudadanos reportar emergencias con geolocalización GPS y enviarlas **directamente** al organismo correspondiente, mientras cada cuerpo de respuesta gestiona su despacho y las autoridades supervisan la efectividad operativa en vivo.
 
 ---
