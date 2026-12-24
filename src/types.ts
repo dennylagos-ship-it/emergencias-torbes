@@ -8,6 +8,7 @@ export type EmergencyStatus =
   | 'nueva'
   | 'recibida'
   | 'en_camino'
+  | 'en_sitio'
   | 'atendida'
   | 'falsa_alarma';
 
@@ -46,6 +47,7 @@ export interface EmergencyReport {
   status: EmergencyStatus;
   agencyStatuses: Partial<Record<AgencyId, EmergencyStatus>>;
   assignedUnits: Partial<Record<AgencyId, string>>;
+  agencyObservations?: Partial<Record<AgencyId, string>>;
   updates: AgencyUpdate[];
   createdAt: string;
   updatedAt: string;

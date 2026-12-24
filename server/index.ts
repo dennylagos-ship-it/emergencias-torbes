@@ -166,6 +166,7 @@ function computeOverallStatus(report: EmergencyReport): EmergencyStatus {
   const statuses = report.agencies.map((a) => report.agencyStatuses[a] || 'nueva');
   if (statuses.every((s) => s === 'falsa_alarma')) return 'falsa_alarma';
   if (statuses.every((s) => s === 'atendida' || s === 'falsa_alarma')) return 'atendida';
+  if (statuses.some((s) => s === 'en_sitio')) return 'en_sitio';
   if (statuses.some((s) => s === 'en_camino')) return 'en_camino';
   if (statuses.some((s) => s === 'recibida')) return 'recibida';
   return 'nueva';
@@ -241,7 +242,7 @@ function computeAgencyMetrics(agencyId: AgencyId, list: EmergencyReport[]): Agen
     const st = rep.agencyStatuses[agencyId] || rep.status;
     if (st === 'nueva') nuevas++;
     else if (st === 'recibida') recibidas++;
-    else if (st === 'en_camino') enCamino++;
+    else if (st === 'en_camino' || st === 'en_sitio') enCamino++;
     else if (st === 'atendida') atendidas++;
     else if (st === 'falsa_alarma') falsasAlarmas++;
 
@@ -308,7 +309,7 @@ app.get('/api/supervisor/metrics', (req, res) => {
   for (const rep of scopedReports) {
     const st = scope === 'all' ? rep.status : rep.agencyStatuses[scope] || rep.status;
     if (st === 'nueva') nuevas++;
-    if (st === 'en_camino') enCamino++;
+    if (st === 'en_camino' || st === 'en_sitio') enCamino++;
     if (st === 'atendida') atendidas++;
     if (st === 'falsa_alarma') falsasAlarmas++;
     if (st !== 'atendida' && st !== 'falsa_alarma') activas++;
@@ -494,6 +495,7 @@ app.patch('/api/emergencies/:id/status', (req, res) => {
   const agencyId = req.body.agencyId as AgencyId;
   const status = req.body.status as EmergencyStatus;
   const note = String(req.body.note || '').trim();
+  const observations = typeof req.body.observations === 'string' ? req.body.observations.trim() : undefined;
   const unit = req.body.unit ? String(req.body.unit).trim() : undefined;
 
   if (!VALID_AGENCIES.includes(agencyId) || !report.agencies.includes(agencyId)) {
@@ -505,6 +507,7 @@ app.patch('/api/emergencies/:id/status', (req, res) => {
     'nueva',
     'recibida',
     'en_camino',
+    'en_sitio',
     'atendida',
     'falsa_alarma',
   ];
@@ -518,23 +521,30 @@ app.patch('/api/emergencies/:id/status', (req, res) => {
   if (unit) {
     report.assignedUnits[agencyId] = unit;
   }
+  if (observations !== undefined && observations.length > 0) {
+    if (!report.agencyObservations) report.agencyObservations = {};
+    report.agencyObservations[agencyId] = observations;
+  }
   report.status = computeOverallStatus(report);
   report.updatedAt = nowIso;
+
+  const defaultNote =
+    status === 'recibida'
+      ? 'Recepción confirmada por el operador de guardia.'
+      : status === 'en_camino'
+        ? `Despacho de unidad ${unit || report.assignedUnits[agencyId] || 'de respuesta'} hacia el sitio.`
+        : status === 'en_sitio'
+          ? `Llegada de unidad ${unit || report.assignedUnits[agencyId] || ''} al sitio de la emergencia.`
+          : status === 'atendida'
+            ? 'Procedimiento culminado satisfactoriamente.'
+            : 'Reporte marcado como falsa alarma.';
 
   report.updates.unshift({
     id: crypto.randomUUID(),
     agencyId,
     status,
     unit: unit || report.assignedUnits[agencyId],
-    note:
-      note ||
-      (status === 'recibida'
-        ? 'Alerta recibida y verificada por el operador.'
-        : status === 'en_camino'
-          ? `Unidad ${unit || 'de respuesta'} despachada al sitio.`
-          : status === 'atendida'
-            ? 'Emergencia atendida y cerrada.'
-            : 'Reporte marcado como falsa alarma.'),
+    note: note || observations || defaultNote,
     timestamp: nowIso,
   });
 

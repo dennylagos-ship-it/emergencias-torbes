@@ -162,28 +162,34 @@ export const STATUS_META: Record<
     step: 1,
   },
   recibida: {
-    label: 'Recibida por Organismo',
+    label: 'Recepción',
     color: 'bg-amber-100 text-amber-800 border-amber-200',
     dotColor: 'bg-amber-500',
     step: 2,
   },
   en_camino: {
-    label: 'Unidad en Camino',
+    label: 'Despacho de Unidad',
     color: 'bg-blue-100 text-blue-800 border-blue-200',
     dotColor: 'bg-blue-500',
     step: 3,
   },
-  atendida: {
-    label: 'Emergencia Atendida',
-    color: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    dotColor: 'bg-emerald-500',
+  en_sitio: {
+    label: 'Llegada al Sitio',
+    color: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+    dotColor: 'bg-indigo-500',
     step: 4,
   },
+  atendida: {
+    label: 'Procedimiento Culminado',
+    color: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    dotColor: 'bg-emerald-500',
+    step: 5,
+  },
   falsa_alarma: {
-    label: 'Marcada Falsa Alarma',
+    label: 'Falsa Alarma',
     color: 'bg-slate-200 text-slate-700 border-slate-300',
     dotColor: 'bg-slate-500',
-    step: 4,
+    step: 5,
   },
 };
 

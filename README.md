@@ -26,12 +26,12 @@ Aplicación Web Progresiva (**PWA**) en tiempo real diseñada para el **Municipi
 * **Enrutamiento directo:** el ciudadano selecciona el organismo correspondiente (o activa *"Varios a la vez"* para emergencias conjuntas).
 * **Geolocalización GPS + Mapa de Torbes:** captura coordenadas exactas automáticamente, permite ajustar el pin en el mapa y ofrece el listado agrupado de sectores, urbanizaciones, barrios y aldeas del Municipio Torbes (incluyendo campo libre si el sector no aparece en la lista).
 * **Envío seguro:** etiquetas rápidas por organismo, prioridad (*Crítica / Alta / Media*), adjunto de fotografía desde cámara/galería, cuenta regresiva cancelable de 3 segundos para evitar toques accidentales y botón de llamada directa al **911**.
-* **Seguimiento en tiempo real:** barra de progreso en vivo (*Enviada → Recibida → En camino → Atendida*), unidad asignada y mensajes directos del operador.
+* **Seguimiento en tiempo real:** barra de progreso en vivo (*Enviada → Recepción → Despacho → En sitio → Culminada*), unidad asignada y mensajes directos del operador.
 
 ### 2. Panel de Despacho Directo por Organismo (`/#organismo`)
 * **Aislamiento por organismo:** cada cuerpo solo visualiza y atiende las alertas dirigidas a su despacho.
 * **Notificaciones en tiempo real** vía WebSocket (`Socket.IO`) con alerta sonora activable/silenciable y mapa interactivo.
-* **Gestión operativa:** confirmación de recepción, asignación de unidad (`Unidad PC-02`, `Patrulla PM-01`, etc.), envío de mensajes al ciudadano, apertura directa de coordenadas en Google Maps, cierre o marcaje de falsa alarma, y **solicitud de apoyo directo a otro organismo** en el mismo incidente.
+* **Gestión operativa:** flujo de 4 etapas (**Recepción → Despacho de Unidad → Llegada al Sitio → Culminación del Procedimiento**) más campo dedicado de **Observaciones de la atención**, asignación de unidad, botón de **Enviar por WhatsApp** con coordenadas GPS, enlace a Google Maps y **solicitud de apoyo directo a otro organismo**.
 
 ### 3. Panel de Supervisión y Efectividad (`/#supervisor`)
 * **Doble nivel de acceso:**
@@ -42,6 +42,12 @@ Aplicación Web Progresiva (**PWA**) en tiempo real diseñada para el **Municipi
 ### 4. Sala Situacional en Pantalla Completa (`/#sala-situacional`)
 * Vista diseñada para abrirse en una **pestaña aparte, segundo monitor o televisor de centro de monitoreo**.
 * Mapa a pantalla completa con reloj en vivo, contadores de alertas, panel lateral ocultable, banner de alerta entrante y soporte para filtrar por organismo (`/#sala-situacional?agency=proteccion_civil`).
+
+---
+
+## Presentación Ejecutiva (Alcaldía del Municipio Torbes)
+
+* **PDF listo para presentación:** [`docs/Propuesta_Emergencias_Torbes.pdf`](./docs/Propuesta_Emergencias_Torbes.pdf) (propuesta técnica, equipamiento mínimo con estaciones de doble monitor, presupuesto referencial y plan de implementación en 8 semanas).
 
 ---
 

@@ -8,6 +8,7 @@ import {
   Lock,
   LogOut,
   MapPin,
+  MessageCircle,
   Navigation,
   Phone,
   PlusCircle,
@@ -77,6 +78,7 @@ export const AgencyDashboard: React.FC = () => {
 
   const [unitInput, setUnitInput] = useState('');
   const [noteInput, setNoteInput] = useState('');
+  const [observationsInput, setObservationsInput] = useState('');
   const [actionLoading, setActionLoading] = useState(false);
   const [liveToast, setLiveToast] = useState<string | null>(null);
 
@@ -144,6 +146,7 @@ export const AgencyDashboard: React.FC = () => {
       const existingUnit = selectedReport.assignedUnits[activeAgency];
       setUnitInput(existingUnit || `${AGENCIES[activeAgency].defaultUnitPrefix}01`);
       setNoteInput('');
+      setObservationsInput(selectedReport.agencyObservations?.[activeAgency] || '');
     }
   }, [selectedReport?.id, activeAgency]);
 
@@ -165,7 +168,7 @@ export const AgencyDashboard: React.FC = () => {
     for (const r of reports) {
       const st = r.agencyStatuses[activeAgency] || r.status;
       if (st === 'nueva') nuevas++;
-      else if (st === 'recibida' || st === 'en_camino') enCurso++;
+      else if (st === 'recibida' || st === 'en_camino' || st === 'en_sitio') enCurso++;
       else if (st === 'atendida') atendidas++;
     }
     return { nuevas, enCurso, atendidas, total: reports.length };
@@ -205,8 +208,12 @@ export const AgencyDashboard: React.FC = () => {
         id: selectedReport.id,
         agencyId: activeAgency,
         status,
-        unit: status === 'en_camino' || status === 'atendida' ? unitInput : undefined,
+        unit:
+          status === 'en_camino' || status === 'en_sitio' || status === 'atendida'
+            ? unitInput
+            : undefined,
         note: noteInput,
+        observations: observationsInput,
       });
       setReports((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
       setNoteInput('');
@@ -584,16 +591,35 @@ export const AgencyDashboard: React.FC = () => {
                     </p>
                   </div>
 
-                  <a
-                    href={`https://www.google.com/maps?q=${selectedReport.lat},${selectedReport.lng}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-700"
-                  >
-                    <Navigation className="h-3.5 w-3.5" />
-                    Abrir en Maps
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={`https://wa.me/?text=${encodeURIComponent(
+                        `🚨 *EMERGENCIAS TORBES (${selectedReport.code})*\n` +
+                          `• *Organismo:* ${agencyConfig.shortName}\n` +
+                          `• *Tipo:* ${selectedReport.category} (${PRIORITY_META[selectedReport.priority].label})\n` +
+                          `• *Sector:* ${selectedReport.sector}${selectedReport.addressReference ? ` — ${selectedReport.addressReference}` : ''}\n` +
+                          `• *Reporta:* ${selectedReport.citizen.name} (${selectedReport.citizen.phone})\n` +
+                          `${selectedReport.description ? `• *Detalle:* ${selectedReport.description}\n` : ''}` +
+                          `📍 *Ubicación GPS:* https://www.google.com/maps?q=${selectedReport.lat},${selectedReport.lng}`
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      Enviar por WhatsApp
+                    </a>
+                    <a
+                      href={`https://www.google.com/maps?q=${selectedReport.lat},${selectedReport.lng}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-700"
+                    >
+                      <Navigation className="h-3.5 w-3.5" />
+                      Abrir en Maps
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
                 </div>
 
                 {/* Description & photo */}
@@ -649,7 +675,7 @@ export const AgencyDashboard: React.FC = () => {
                 {/* Dispatch Controls */}
                 <div className="space-y-3 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
                   <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    Acciones de despacho ({agencyConfig.shortName})
+                    Flujo operativo del procedimiento ({agencyConfig.shortName})
                   </p>
                   <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     <input
@@ -663,7 +689,7 @@ export const AgencyDashboard: React.FC = () => {
                       type="text"
                       value={noteInput}
                       onChange={(e) => setNoteInput(e.target.value)}
-                      placeholder="Mensaje opcional para el ciudadano..."
+                      placeholder="Nota breve para el ciudadano (opcional)..."
                       className="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-blue-500"
                     />
                   </div>
@@ -675,7 +701,7 @@ export const AgencyDashboard: React.FC = () => {
                       onClick={() => handleStatusUpdate('recibida')}
                       className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 disabled:opacity-50"
                     >
-                      Confirmar Recibida
+                      1. Recepción
                     </button>
                     <button
                       type="button"
@@ -684,7 +710,16 @@ export const AgencyDashboard: React.FC = () => {
                       className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-500 disabled:opacity-50"
                     >
                       <Truck className="h-3.5 w-3.5" />
-                      Despachar Unidad
+                      2. Despacho de Unidad
+                    </button>
+                    <button
+                      type="button"
+                      disabled={actionLoading}
+                      onClick={() => handleStatusUpdate('en_sitio')}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-500 disabled:opacity-50"
+                    >
+                      <MapPin className="h-3.5 w-3.5" />
+                      3. Llegada al Sitio
                     </button>
                     <button
                       type="button"
@@ -693,7 +728,7 @@ export const AgencyDashboard: React.FC = () => {
                       className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500 disabled:opacity-50"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
-                      Marcar Atendida
+                      4. Culminación del Procedimiento
                     </button>
                     <button
                       type="button"
@@ -704,6 +739,34 @@ export const AgencyDashboard: React.FC = () => {
                       <AlertOctagon className="h-3.5 w-3.5" />
                       Falsa Alarma
                     </button>
+                  </div>
+
+                  {/* Observaciones de la atención */}
+                  <div className="border-t border-slate-800 pt-3">
+                    <div className="mb-1.5 flex items-center justify-between">
+                      <label className="text-xs font-bold text-slate-300">
+                        5. Observaciones de la atención / procedimiento
+                      </label>
+                      <button
+                        type="button"
+                        disabled={actionLoading || !observationsInput.trim()}
+                        onClick={() =>
+                          handleStatusUpdate(
+                            selectedReport.agencyStatuses[activeAgency] || selectedReport.status
+                          )
+                        }
+                        className="rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-bold text-emerald-400 hover:bg-slate-700 disabled:opacity-40"
+                      >
+                        Guardar observaciones
+                      </button>
+                    </div>
+                    <textarea
+                      rows={3}
+                      value={observationsInput}
+                      onChange={(e) => setObservationsInput(e.target.value)}
+                      placeholder="Detalla la atención prestada: personas atendidas, signos vitales, traslado a centro de salud, actuación policial, novedades o cierre del procedimiento..."
+                      className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white outline-none focus:border-emerald-500"
+                    />
                   </div>
                 </div>
 

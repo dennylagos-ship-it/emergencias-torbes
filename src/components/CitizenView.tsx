@@ -352,12 +352,13 @@ export const CitizenView: React.FC = () => {
             </div>
 
             {/* Step progress */}
-            <div className="grid grid-cols-4 gap-1.5">
+            <div className="grid grid-cols-5 gap-1.5">
               {[
                 { step: 1, label: 'Enviada' },
-                { step: 2, label: 'Recibida' },
-                { step: 3, label: 'En camino' },
-                { step: 4, label: 'Atendida' },
+                { step: 2, label: 'Recepción' },
+                { step: 3, label: 'Despacho' },
+                { step: 4, label: 'En sitio' },
+                { step: 5, label: 'Culminada' },
               ].map((item) => {
                 const currentStep = STATUS_META[activeReport.status].step;
                 const done = currentStep >= item.step;
@@ -369,7 +370,7 @@ export const CitizenView: React.FC = () => {
                       }`}
                     />
                     <p
-                      className={`text-center text-[11px] font-semibold ${
+                      className={`text-center text-[10px] font-semibold ${
                         done ? 'text-slate-800' : 'text-slate-400'
                       }`}
                     >

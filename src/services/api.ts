@@ -89,6 +89,7 @@ export async function updateEmergencyStatus(params: {
   status: EmergencyStatus;
   unit?: string;
   note?: string;
+  observations?: string;
 }): Promise<EmergencyReport> {
   const res = await fetch(`/api/emergencies/${encodeURIComponent(params.id)}/status`, {
     method: 'PATCH',
@@ -98,6 +99,7 @@ export async function updateEmergencyStatus(params: {
       status: params.status,
       unit: params.unit,
       note: params.note,
+      observations: params.observations,
     }),
   });
   if (!res.ok) {

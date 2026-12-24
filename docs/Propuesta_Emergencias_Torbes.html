@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Propuesta Ejecutiva — Emergencias Torbes</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide {
+      width: 297mm;
+      height: 210mm;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 36px;
+      border-bottom: 2px solid #f1f5f9;
+      background: #ffffff;
+    }
+
+    .slide-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slide-header-left img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .slide-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #dc2626;
+    }
+
+    .slide-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+
+    .slide-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .slide-body {
+      flex: 1;
+      padding: 20px 36px 18px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slide-footer {
+      padding: 9px 36px;
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slide-footer strong {
+      color: #f8fafc;
+    }
+
+    /* Cover Slide */
+    .cover {
+      background: linear-gradient(135deg, #0b1120 0%, #0f172a 55%, #1e293b 100%);
+      color: #ffffff;
+      justify-content: space-between;
+    }
+
+    .cover-accent {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 38%;
+      height: 100%;
+      background: linear-gradient(160deg, rgba(220, 38, 38, 0.18) 0%, rgba(234, 88, 12, 0.08) 100%);
+      clip-path: polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    .cover-main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      align-items: center;
+      padding: 36px 46px 20px 46px;
+      gap: 32px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .cover h1 {
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+    }
+
+    .cover h1 span {
+      color: #f87171;
+    }
+
+    .cover-subtitle {
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding-top: 18px;
+    }
+
+    .cover-meta-item p:first-child {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .cover-meta-item p:last-child {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 3px;
+    }
+
+    .cover-logo-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .cover-logo-card img {
+      width: 245px;
+      height: 245px;
+      object-fit: contain;
+    }
+
+    .cover-bottom-bar {
+      position: relative;
+      z-index: 2;
+      background: rgba(15, 23, 42, 0.92);
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 14px 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .agency-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .agency-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 12px 5px 6px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .agency-pill img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 2px;
+      object-fit: contain;
+    }
+
+    /* Layout helpers */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+
+    .card-dark {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+
+    .card-red {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+
+    .card-green {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+
+    .card-amber {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+
+    .card h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .card-dark h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .card p, .card li {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #334155;
+    }
+
+    .card-dark p, .card-dark li {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+
+    ul.clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    ul.clean li {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    ul.clean li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: #dc2626;
+      font-weight: 900;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .tag-red { background: #dc2626; color: #ffffff; }
+    .tag-orange { background: #ea580c; color: #ffffff; }
+    .tag-blue { background: #1d4ed8; color: #ffffff; }
+    .tag-amber { background: #f59e0b; color: #0f172a; }
+    .tag-green { background: #059669; color: #ffffff; }
+    .tag-navy { background: #0f172a; color: #ffffff; }
+
+    /* Tables */
+    table.exec {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    table.exec thead th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 9px 11px;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    table.exec tbody td {
+      padding: 8px 11px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #1e293b;
+      vertical-align: top;
+    }
+
+    table.exec tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    table.exec tbody tr.total-row td {
+      background: #fef2f2;
+      font-weight: 800;
+      color: #991b1b;
+      border-top: 2px solid #dc2626;
+      border-bottom: none;
+    }
+
+    .kpi-box {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 900;
+      color: #f87171;
+      line-height: 1.1;
+    }
+
+    .kpi-lbl {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .agency-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .agency-card-head img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 3px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .monitor-diagram {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .monitor-box {
+      background: #1e293b;
+      border: 2px solid #475569;
+      border-radius: 10px;
+      padding: 10px;
+      color: #f8fafc;
+    }
+
+    .monitor-box .m-title {
+      font-size: 10px;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .monitor-box p {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    .phase-box {
+      border-top: 4px solid #dc2626;
+      background: #f8fafc;
+      border-left: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .phase-box.p2 { border-top-color: #ea580c; }
+    .phase-box.p3 { border-top-color: #059669; }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: PORTADA -->
+  <section class="slide cover">
+    <div class="cover-accent"></div>
+    <div class="cover-main">
+      <div>
+        <div class="cover-badge">Propuesta de Inversión Tecnológica Municipal</div>
+        <h1>EMERGENCIAS <span>TORBES</span></h1>
+        <p class="cover-subtitle">
+          Sistema Municipal de Alerta Temprana, Geolocalización GPS y Despacho Directo en Tiempo Real para Protección Civil y Cuerpos Policiales del Municipio Torbes, Estado Táchira.
+        </p>
+        <div class="cover-meta">
+          <div class="cover-meta-item">
+            <p>Presentado a</p>
+            <p>Ciudadana Alcaldesa del Municipio Torbes</p>
+          </div>
+          <div class="cover-meta-item">
+            <p>Jurisdicción</p>
+            <p>Municipio Torbes · Capital San Josecito, Táchira</p>
+          </div>
+          <div class="cover-meta-item">
+            <p>Estado del Proyecto</p>
+            <p>Prototipo Funcional Operativo (MVP Web/PWA)</p>
+          </div>
+          <div class="cover-meta-item">
+            <p>Repositorio Técnico</p>
+            <p>github.com/dennylagos-ship-it/emergencias-torbes</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-logo-card">
+        <img src="../public/logos/emergencias_torbes_full.jpg" alt="Logo Emergencias Torbes" />
+      </div>
+    </div>
+
+    <div class="cover-bottom-bar">
+      <div class="agency-strip">
+        <div class="agency-pill">
+          <img src="../public/logos/proteccion_civil.png" alt="PC Torbes" />
+          Protección Civil Torbes
+        </div>
+        <div class="agency-pill">
+          <img src="../public/logos/policia_municipal.jpg" alt="PoliTorbes" />
+          Policía Municipal
+        </div>
+        <div class="agency-pill">
+          <img src="../public/logos/policia_estadal.jpg" alt="Politáchira" />
+          Policía Estadal
+        </div>
+        <div class="agency-pill">
+          <img src="../public/logos/policia_nacional.png" alt="PNB" />
+          Policía Nacional (PNB)
+        </div>
+      </div>
+      <div style="font-size: 11px; color: #94a3b8; font-weight: 600;">
+        Alcaldía del Municipio Torbes · Propuesta Técnica y Operativa
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEMA Y OPORTUNIDAD -->
+  <section class="slide">
+    <header class="slide-header">
+      <div class="slide-header-left">
+        <img src="../public/logos/emergencias_torbes_icon.png" alt="Icono" />
+        <div>
+          <div class="slide-kicker">01 · Diagnóstico y Valor Público</div>
+          <h2 class="slide-title">¿Por qué el Municipio Torbes necesita esta plataforma?</h2>
+        </div>
+      </div>
+      <span class="slide-num">Página 2 de 8</span>
+    </header>
+
+    <div class="slide-body">
+      <div class="grid-2" style="flex: 1;">
+        <div class="card-red">
+          <span class="tag tag-red">Situación Actual (Brechas Críticas)</span>
+          <h3>Limitaciones de la atención tradicional</h3>
+          <ul class="clean" style="margin-top: 8px;">
+            <li><strong>Ubicación imprecisa:</strong> En situaciones de pánico, el ciudadano suele dar direcciones incompletas o confusas, perdiendo minutos vitales en sectores, barrios o vías rurales como Troncal 5, El Palmar o Vega de Aza.</li>
+            <li><strong>Dependencia exclusiva de llamadas:</strong> Si las líneas telefónicas se saturan o la víctima no puede hablar en voz alta (ej. robo o violencia doméstica), no existe un canal silencioso con GPS y foto.</li>
+            <li><strong>Falta de visibilidad en tiempo real:</strong> Los organismos y la Alcaldía carecen de un mapa vivo consolidado y de un registro automático de tiempos de primera respuesta y resolución.</li>
+            <li><strong>Ausencia de métricas objetivas:</strong> No hay estadísticas automáticas de efectividad por organismo ni mapas de zonas críticas para orientar políticas de prevención e inversión municipal.</li>
+          </ul>
+        </div>
+
+        <div class="card-green">
+          <span class="tag tag-green">Con Emergencias Torbes (Impacto Inmediato)</span>
+          <h3>Transformación digital al servicio del ciudadano</h3>
+          <ul class="clean" style="margin-top: 8px;">
+            <li><strong>Alerta en 2 toques con GPS exacto:</strong> El ciudadano selecciona el organismo, confirma su ubicación automática en el mapa y envía foto opcional. El operador abre la ruta exacta en Google Maps.</li>
+            <li><strong>Enrutamiento directo sin intermediarios:</strong> Cada reporte llega instantáneamente con alerta sonora al panel del organismo correcto, permitiendo además pedir apoyo mutuo entre cuerpos con 1 clic.</li>
+            <li><strong>Control ejecutivo para la Alcaldesa:</strong> Un Panel de Supervisión exclusivo muestra en vivo la efectividad (%), tiempos de reacción, bitácora auditable y exportación de informes a Excel (CSV).</li>
+            <li><strong>Cero barreras de adopción:</strong> Al ser una Web App Progresiva (PWA), funciona en cualquier teléfono Android, iPhone o PC sin pagar licencias de tiendas ni ocupar espacio pesado.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi-box">
+          <div class="kpi-val">&lt; 10 seg</div>
+          <div class="kpi-lbl">Tiempo para emitir una alerta con GPS y foto</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">4 Cuerpos</div>
+          <div class="kpi-lbl">Conectados en tiempo real con despacho directo</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">100%</div>
+          <div class="kpi-lbl">Trazabilidad y auditoría de cada emergencia</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">$0</div>
+          <div class="kpi-lbl">Costo de descarga para el ciudadano torbense</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span><strong>Emergencias Torbes</strong> · Propuesta Ejecutiva para la Alcaldía del Municipio Torbes</span>
+      <span>Innovación en Seguridad Ciudadana y Gestión de Riesgos</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 3: LOS 4 MÓDULOS DE LA SOLUCIÓN -->
+  <section class="slide">
+    <header class="slide-header">
+      <div class="slide-header-left">
+        <img src="../public/logos/emergencias_torbes_icon.png" alt="Icono" />
+        <div>
+          <div class="slide-kicker">02 · Ecosistema Operativo</div>
+          <h2 class="slide-title">Cuatro módulos sincronizados en tiempo real</h2>
+        </div>
+      </div>
+      <span class="slide-num">Página 3 de 8</span>
+    </header>
+
+    <div class="slide-body">
+      <div class="grid-2" style="flex: 1;">
+        <div class="card">
+          <span class="tag tag-red">Módulo 1 · Ciudadanía</span>
+          <h3>App Ciudadano (PWA Instalable)</h3>
+          <ul class="clean">
+            <li>Selección directa de organismo (o multi-organismo para incidentes complejos).</li>
+            <li>Etiquetas rápidas por tipo de emergencia y nivel de gravedad (Crítica, Alta, Media).</li>
+            <li>Captura automática de GPS + selector de sectores de Torbes + opción de escribir sector libre + foto opcional.</li>
+            <li>Cuenta regresiva cancelable de 3 segundos (evita falsas alarmas accidentales) y botón de respaldo para llamar al 911.</li>
+            <li>Seguimiento en vivo en pantalla: <em>Recepción → Despacho de unidad → Llegada al sitio → Culminación del procedimiento</em> y registro de observaciones.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-blue">Módulo 2 · Operaciones</span>
+          <h3>Panel de Despacho Directo por Organismo</h3>
+          <ul class="clean">
+            <li>Acceso aislado con PIN/credenciales por organismo: cada cuerpo atiende sus propias alertas.</li>
+            <li>Notificación visual y alerta sonora instantánea al entrar una emergencia nueva.</li>
+            <li>Asignación de unidad (ej. <em>Unidad PC-02</em>, <em>Patrulla PM-01</em>) y mensajería directa al ciudadano.</li>
+            <li>Botón de enlace directo a Google Maps para guiar a la patrulla o ambulancia al punto exacto.</li>
+            <li>Botón de <strong>Solicitud de Apoyo</strong> para sumar a otro organismo al mismo incidente sin duplicar reportes.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-amber">Módulo 3 · Dirección y Alcaldía</span>
+          <h3>Panel de Supervisión y Efectividad</h3>
+          <ul class="clean">
+            <li><strong>Vista Alcaldía:</strong> consolida el desempeño y efectividad de los 4 organismos en el municipio.</li>
+            <li><strong>Vista Jefatura:</strong> cada director audita exclusivamente los tiempos y respuestas de su cuerpo.</li>
+            <li>Cálculo automático de efectividad (%), tiempo promedio de 1ª respuesta y resolución.</li>
+            <li>Ranking de sectores con mayor incidencia y tipos de emergencia más frecuentes.</li>
+            <li>Bitácora auditable completa con exportación a archivo Excel (CSV) en 1 clic.</li>
+          </ul>
+        </div>
+
+        <div class="card-dark">
+          <span class="tag tag-orange">Módulo 4 · Monitoreo Visual</span>
+          <h3>Sala Situacional en Pantalla Completa</h3>
+          <ul class="clean">
+            <li>Vista dedicada de alto contraste diseñada para abrirse en un <strong>segundo monitor o Smart TV</strong>.</li>
+            <li>Mapa municipal en vivo ocupando el 100% de la pantalla con pines pulsantes por prioridad.</li>
+            <li>Reloj en vivo, contadores de alertas nuevas/en camino y banner animado al recibir incidentes.</li>
+            <li>Puede visualizar todos los organismos (Alcaldía) o filtrarse exclusivamente a un organismo específico.</li>
+            <li>Panel lateral ocultable para proyectar el mapa limpio en reuniones o salas de crisis.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span><strong>Emergencias Torbes</strong> · Prototipo 100% funcional ya desarrollado y listo para demostración</span>
+      <span>Arquitectura Modular en Tiempo Real</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 4: ORGANISMOS Y COBERTURA TERRITORIAL -->
+  <section class="slide">
+    <header class="slide-header">
+      <div class="slide-header-left">
+        <img src="../public/logos/emergencias_torbes_icon.png" alt="Icono" />
+        <div>
+          <div class="slide-kicker">03 · Realidad Local de Torbes</div>
+          <h2 class="slide-title">Organismos integrados y cobertura territorial completa</h2>
+        </div>
+      </div>
+      <span class="slide-num">Página 4 de 8</span>
+    </header>
+
+    <div class="slide-body">
+      <div class="grid-4">
+        <div class="card">
+          <div class="agency-card-head">
+            <img src="../public/logos/proteccion_civil.png" alt="PC Torbes" />
+            <div>
+              <h3 style="margin:0; font-size:13px;">Protección Civil Torbes</h3>
+              <span style="font-size:10px; color:#ea580c; font-weight:800;">RESCATE, FUEGO Y SALUD</span>
+            </div>
+          </div>
+          <p>Cubre en el municipio emergencias médicas/heridos, traslados en ambulancia, incendios y fugas de gas, accidentes viales, deslizamientos, lluvias y rescates.</p>
+        </div>
+
+        <div class="card">
+          <div class="agency-card-head">
+            <img src="../public/logos/policia_municipal.jpg" alt="PoliTorbes" />
+            <div>
+              <h3 style="margin:0; font-size:13px;">Policía Municipal</h3>
+              <span style="font-size:10px; color:#0284c7; font-weight:800;">SEGURIDAD LOCAL</span>
+            </div>
+          </div>
+          <p>Atención directa de seguridad ciudadana en el municipio, robos en curso, violencia doméstica, riñas y alteración del orden público local.</p>
+        </div>
+
+        <div class="card">
+          <div class="agency-card-head">
+            <img src="../public/logos/policia_estadal.jpg" alt="Politáchira" />
+            <div>
+              <h3 style="margin:0; font-size:13px;">Policía Estadal</h3>
+              <span style="font-size:10px; color:#1d4ed8; font-weight:800;">POLITÁCHIRA</span>
+            </div>
+          </div>
+          <p>Patrullaje estadal, respuesta ante atracos armados, hurtos en viviendas/comercios, auxilio a personas y respaldo coordinado de seguridad.</p>
+        </div>
+
+        <div class="card">
+          <div class="agency-card-head">
+            <img src="../public/logos/policia_nacional.png" alt="PNB" />
+            <div>
+              <h3 style="margin:0; font-size:13px;">Policía Nacional</h3>
+              <span style="font-size:10px; color:#4338ca; font-weight:800;">CPNB / TRÁNSITO</span>
+            </div>
+          </div>
+          <p>Seguridad ciudadana nacional, control de accidentes viales y tránsito terrestre en la Troncal 5, vehículos en fuga y orden público.</p>
+        </div>
+      </div>
+
+      <div class="card" style="flex: 1;">
+        <span class="tag tag-navy">Cobertura Geográfica Precargada · Municipio Torbes</span>
+        <h3>Sectores, urbanizaciones, barrios y aldeas georreferenciadas (más entrada libre)</h3>
+        <div class="grid-4" style="margin-top: 8px;">
+          <div>
+            <p style="font-weight:800; color:#dc2626; margin-bottom:4px;">Capital (San Josecito)</p>
+            <p>Casco Central, San Josecito I, San Josecito II, Parte Alta y Parte Baja.</p>
+          </div>
+          <div>
+            <p style="font-weight:800; color:#ea580c; margin-bottom:4px;">Urbanizaciones</p>
+            <p>César Morales Carrero (I–V), Luisa Teresa Pacheco, Juan Pablo II, Terrazas del Palmar (I–II), La Floresta (I–II), Fe, Esperanza y Lucha.</p>
+          </div>
+          <div>
+            <p style="font-weight:800; color:#1d4ed8; margin-bottom:4px;">Barrios y Sectores</p>
+            <p>Pedro Humberto Duque (A–I), Los Próceres, Un Solo Pueblo, Walter Márquez, Simón Bolívar, Hugo Chávez Frías, Barrio Nuevo, El Tambo, Las Minas.</p>
+          </div>
+          <div>
+            <p style="font-weight:800; color:#059669; margin-bottom:4px;">Aldeas y Vías</p>
+            <p>El Palmar de la Copé, El Palmar Ramireño, El Corozo, Vega de Aza, Agua Dulce, La Palmita, El Encanto, Ventanas, Aldea Las Mercedes y Troncal 5.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span><strong>Emergencias Torbes</strong> · Adaptado 100% a la estructura real del Municipio Torbes</span>
+      <span>Identidad Institucional Integrada</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 5: ARQUITECTURA TÉCNICA -->
+  <section class="slide">
+    <header class="slide-header">
+      <div class="slide-header-left">
+        <img src="../public/logos/emergencias_torbes_icon.png" alt="Icono" />
+        <div>
+          <div class="slide-kicker">04 · Información Técnica</div>
+          <h2 class="slide-title">Arquitectura moderna, liviana y de bajo costo operativo</h2>
+        </div>
+      </div>
+      <span class="slide-num">Página 5 de 8</span>
+    </header>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-blue">Frontend &amp; Móvil (PWA)</span>
+          <h3>React 19 + TypeScript + Tailwind</h3>
+          <ul class="clean">
+            <li>Instalable en pantalla de inicio de Android, iOS y Windows con ícono propio.</li>
+            <li>Funciona sin pasar por aprobaciones ni comisiones de Google Play o App Store.</li>
+            <li>Mapas interactivos con <strong>Leaflet + OpenStreetMap</strong> (cero costo mensual por licencias de mapas).</li>
+            <li>Service Worker integrado para carga rápida y respaldo offline.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-orange">Tiempo Real &amp; API</span>
+          <h3>Node.js + Express + Socket.IO</h3>
+          <ul class="clean">
+            <li>Comunicación bidireccional en milisegundos mediante WebSockets.</li>
+            <li>Salas segregadas por organismo (<strong>agency</strong>), ciudadano (<strong>report</strong>) y Alcaldía (<strong>supervisor</strong>).</li>
+            <li>Recepción optimizada de fotografías de evidencia y cálculo de KPIs en vivo.</li>
+            <li>Listo para escalar a <strong>PostgreSQL / Supabase</strong> con almacenamiento S3 en la nube.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-green">Seguridad y Escalabilidad</span>
+          <h3>Preparado para producción municipal</h3>
+          <ul class="clean">
+            <li>Cifrado <strong>HTTPS / SSL</strong> obligatorio (requerido para geolocalización GPS precisa).</li>
+            <li>Control de falsas alarmas mediante registro ciudadano (cédula y teléfono) e historial.</li>
+            <li>Autenticación por roles: Operador, Jefatura de Organismo y Primera Autoridad.</li>
+            <li>Base preparada para añadir notificaciones Web Push y respaldo por SMS/WhatsApp.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-dark" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+        <h3 style="color: #fbbf24; margin-bottom: 10px;">Flujo Técnico de una Emergencia (de extremo a extremo en segundos)</h3>
+        <div class="grid-4" style="gap: 10px;">
+          <div style="background:#1e293b; border-radius:10px; padding:12px; border:1px solid #334155;">
+            <div style="font-size:11px; font-weight:800; color:#f87171;">1. CAPTURA CIUDADANA</div>
+            <p style="margin-top:4px;">El teléfono obtiene GPS, sector, categoría y foto opcional y envía por HTTPS al servidor municipal.</p>
+          </div>
+          <div style="background:#1e293b; border-radius:10px; padding:12px; border:1px solid #334155;">
+            <div style="font-size:11px; font-weight:800; color:#fb923c;">2. ENRUTAMIENTO DIRECTO</div>
+            <p style="margin-top:4px;">El servidor guarda el ticket (<strong>TRB-xxxx</strong>) y dispara alerta instantánea solo al organismo elegido y a Supervisión.</p>
+          </div>
+          <div style="background:#1e293b; border-radius:10px; padding:12px; border:1px solid #334155;">
+            <div style="font-size:11px; font-weight:800; color:#60a5fa;">3. DESPACHO DOBLE MONITOR</div>
+            <p style="margin-top:4px;">El operador ve el pin en el Monitor 2 (mapa), asigna unidad en el Monitor 1 y notifica al ciudadano en vivo.</p>
+          </div>
+          <div style="background:#1e293b; border-radius:10px; padding:12px; border:1px solid #334155;">
+            <div style="font-size:11px; font-weight:800; color:#34d399;">4. AUDITORÍA ALCALDÍA</div>
+            <p style="margin-top:4px;">Al cerrar el caso, se actualizan automáticamente tiempos de respuesta, efectividad (%) y reportes CSV.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span><strong>Emergencias Torbes</strong> · Código fuente auditable y abierto a crecimiento institucional</span>
+      <span>Stack Moderno · Cero Licencias Propietarias</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 6: EQUIPAMIENTO MÍNIMO REQUERIDO -->
+  <section class="slide">
+    <header class="slide-header">
+      <div class="slide-header-left">
+        <img src="../public/logos/emergencias_torbes_icon.png" alt="Icono" />
+        <div>
+          <div class="slide-kicker">05 · Requerimientos de Hardware e Infraestructura</div>
+          <h2 class="slide-title">Equipos mínimos necesarios (Estaciones de Doble Monitor y Sala Situacional)</h2>
+        </div>
+      </div>
+      <span class="slide-num">Página 6 de 8</span>
+    </header>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card-dark">
+          <span class="tag tag-orange">Arquitectura Recomendada por Organismo (4 Estaciones)</span>
+          <h3>Estación de Despacho con Doble Monitor</h3>
+          <p>Para operar sin cambiar de pestañas durante una emergencia, cada organismo (PC Torbes, PoliTorbes, Politáchira y PNB) requiere una estación de doble pantalla:</p>
+          <div class="monitor-diagram">
+            <div class="monitor-box">
+              <div class="m-title">Monitor 1 (22"–24") · Operación</div>
+              <p><strong>Panel de Despacho</strong><br/>Cola de alertas entrantes, datos del ciudadano, fotos, asignación de unidad y mensajes.</p>
+            </div>
+            <div class="monitor-box">
+              <div class="m-title">Monitor 2 (22"–24") · Mapa Vivo</div>
+              <p><strong>Sala Situacional</strong><br/>Mapa del Municipio Torbes a pantalla completa con pines en tiempo real y reloj.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-amber">
+          <span class="tag tag-amber">Despacho de la Alcaldesa / Sala Situacional Central</span>
+          <h3>Puesto de Supervisión Municipal (1 Estación)</h3>
+          <ul class="clean" style="margin-top: 6px;">
+            <li><strong>1 Computadora o Laptop ejecutiva</strong> con acceso al Panel de Supervisión para métricas, auditoría y exportación de informes CSV.</li>
+            <li><strong>1 Smart TV de 50" a 55"</strong> con soporte de pared conectado por HDMI mostrando permanentemente el mapa municipal de la Sala Situacional de los 4 organismos.</li>
+            <li><strong>1 UPS (1500VA)</strong> para garantizar visibilidad incluso ante cortes eléctricos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="exec">
+        <thead>
+          <tr>
+            <th>Componente / Rubro</th>
+            <th>Especificación Técnica Mínima</th>
+            <th>Cantidad Sugerida</th>
+            <th>Propósito Operativo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Computadora de Despacho</strong></td>
+            <td>Intel Core i5 / Ryzen 5 (o superior), 16 GB RAM, SSD 512 GB, 2 salidas de video (HDMI/DP), Windows 10/11 o Linux</td>
+            <td><strong>4 equipos</strong> (1 por organismo) + 1 Alcaldía</td>
+            <td>Ejecutar Panel de Despacho + Mapa en vivo simultáneamente sin lentitud</td>
+          </tr>
+          <tr>
+            <td><strong>Monitores Full HD</strong></td>
+            <td>22" a 24" IPS Full HD (1920×1080) con cable HDMI/DP</td>
+            <td><strong>8 monitores</strong> (2 por organismo)</td>
+            <td>Configuración de doble monitor por central operativa</td>
+          </tr>
+          <tr>
+            <td><strong>Smart TV Sala Situacional</strong></td>
+            <td>50" a 55" Full HD / 4K + soporte de pared</td>
+            <td><strong>1 unidad</strong> (Alcaldía)</td>
+            <td>Monitoreo visual permanente del mapa de emergencias del municipio</td>
+          </tr>
+          <tr>
+            <td><strong>Respaldo Eléctrico (UPS)</strong></td>
+            <td>UPS interactivo 1000VA – 1500VA + cornetas/parlantes PC</td>
+            <td><strong>5 unidades</strong> (1 por estación)</td>
+            <td>Continuidad operativa ante fluctuaciones o cortes eléctricos y alerta sonora</td>
+          </tr>
+          <tr>
+            <td><strong>Conectividad Redundante</strong></td>
+            <td>Internet fibra óptica / radioenlace + Router con SIM 4G LTE de respaldo</td>
+            <td><strong>1 por sede</strong></td>
+            <td>Garantizar conexión 24/7 aunque caiga el servicio principal de internet</td>
+          </tr>
+          <tr>
+            <td><strong>Despacho a Unidades en Calle</strong></td>
+            <td>Botón integrado <strong>“Enviar por WhatsApp”</strong> (con coordenadas GPS de Google Maps) + radio VHF/UHF existente</td>
+            <td><strong>Sin costo adicional ($0)</strong></td>
+            <td>La central reenvía la ubicación exacta y datos del reporte a la patrulla o ambulancia en 1 clic</td>
+          </tr>
+          <tr>
+            <td><strong>Servidor en la Nube</strong></td>
+            <td>VPS / Cloud (Railway, Render o DigitalOcean) + Base de datos Supabase + SSL + Dominio</td>
+            <td><strong>1 suscripción anual</strong></td>
+            <td>Aloja la app 24/7 con alta disponibilidad (evita comprar servidores físicos costosos)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="slide-footer">
+      <span><strong>Emergencias Torbes</strong> · Si los organismos ya poseen PCs, solo se adquiere el segundo monitor y el UPS</span>
+      <span>Infraestructura Escalable y Eficiente</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 7: INVERSIÓN REFERENCIAL Y CRONOGRAMA -->
+  <section class="slide">
+    <header class="slide-header">
+      <div class="slide-header-left">
+        <img src="../public/logos/emergencias_torbes_icon.png" alt="Icono" />
+        <div>
+          <div class="slide-kicker">06 · Presupuesto Referencial y Hoja de Ruta</div>
+          <h2 class="slide-title">Estimación de inversión y plan de despliegue en 8 semanas</h2>
+        </div>
+      </div>
+      <span class="slide-num">Página 7 de 8</span>
+    </header>
+
+    <div class="slide-body">
+      <table class="exec">
+        <thead>
+          <tr>
+            <th>Partida Presupuestaria (Estimación Referencial)</th>
+            <th>Detalle de Alcance</th>
+            <th style="text-align:right;">Inversión Estimada (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Equipamiento 4 Organismos (Doble Monitor + UPS)</strong></td>
+            <td>4 PCs (i5/16GB/SSD) + 8 monitores 22"–24" + 4 UPS 1200VA + parlantes (<em>ajustable si ya cuentan con PCs</em>)</td>
+            <td style="text-align:right;"><strong>$2.600 – $3.400</strong></td>
+          </tr>
+          <tr>
+            <td><strong>2. Sala Situacional Alcaldía</strong></td>
+            <td>1 PC/Laptop de supervisión + 1 Smart TV 55" con soporte + 1 UPS 1500VA</td>
+            <td style="text-align:right;"><strong>$850 – $1.150</strong></td>
+          </tr>
+          <tr>
+            <td><strong>3. Coordinación de Unidades en Calle</strong></td>
+            <td>Envío en 1 clic por <strong>WhatsApp</strong> desde el Panel de Despacho (con enlace GPS directo a Google Maps) y radio existente</td>
+            <td style="text-align:right;"><strong>$0 (Incluido)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>4. Infraestructura Nube y Dominio (1 Año)</strong></td>
+            <td>Servidor Cloud HTTPS 24/7, base de datos PostgreSQL/Supabase, almacenamiento de fotos y dominio web</td>
+            <td style="text-align:right;"><strong>$300 – $500 / año</strong></td>
+          </tr>
+          <tr>
+            <td><strong>5. Puesta en Producción, Seguridad y Capacitación</strong></td>
+            <td>Migración a BD en la nube, cuentas reales de operadores, alertas Push, talleres a los 4 organismos y soporte inicial</td>
+            <td style="text-align:right;"><strong>A convenir según alcance</strong></td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="2">TOTAL REFERENCIAL EN HARDWARE + NUBE ANUAL (reducción significativa si se reutilizan PCs existentes)</td>
+            <td style="text-align:right;">$3.750 – $5.050</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-3" style="flex: 1;">
+        <div class="phase-box">
+          <span class="tag tag-red">Fase 1 · Semanas 1 a 3</span>
+          <h3>Piloto Operativo Controlado</h3>
+          <ul class="clean" style="margin-top: 6px;">
+            <li>Despliegue en servidor en la nube con HTTPS y base de datos definitiva.</li>
+            <li>Instalación de estaciones doble monitor en <strong>Protección Civil Torbes</strong> y <strong>Policía Municipal</strong>.</li>
+            <li>Capacitación de operadores y pruebas de campo en San Josecito y El Palmar.</li>
+          </ul>
+        </div>
+
+        <div class="phase-box p2">
+          <span class="tag tag-orange">Fase 2 · Semanas 4 a 6</span>
+          <h3>Integración Total y Sala Situacional</h3>
+          <ul class="clean" style="margin-top: 6px;">
+            <li>Incorporación de <strong>Policía Estadal (Politáchira)</strong> y <strong>Policía Nacional (PNB)</strong>.</li>
+            <li>Activación de la <strong>Sala Situacional</strong> y Panel de Supervisión en el Despacho de la Alcaldesa.</li>
+            <li>Ajuste de protocolos de apoyo interinstitucional y control de falsas alarmas.</li>
+          </ul>
+        </div>
+
+        <div class="phase-box p3">
+          <span class="tag tag-green">Fase 3 · Semanas 7 a 8</span>
+          <h3>Lanzamiento Municipal</h3>
+          <ul class="clean" style="margin-top: 6px;">
+            <li>Campaña ciudadana con código QR en comercios, escuelas, transporte y redes de la Alcaldía.</li>
+            <li>Instalación masiva de la PWA en teléfonos de vecinos de todo el municipio.</li>
+            <li>Primer informe mensual de efectividad y mapas de calor para la gestión municipal.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span><strong>Emergencias Torbes</strong> · Opción de arranque rápido por fases para optimizar presupuesto municipal</span>
+      <span>Implementación Ágil en 8 Semanas</span>
+    </footer>
+  </section>
+
+  <!-- SLIDE 8: BENEFICIOS PARA LA ALCALDÍA Y CIERRE -->
+  <section class="slide">
+    <header class="slide-header">
+      <div class="slide-header-left">
+        <img src="../public/logos/emergencias_torbes_icon.png" alt="Icono" />
+        <div>
+          <div class="slide-kicker">07 · Impacto en Gestión Pública</div>
+          <h2 class="slide-title">Valor estratégico para la gestión de la Alcaldesa de Torbes</h2>
+        </div>
+      </div>
+      <span class="slide-num">Página 8 de 8</span>
+    </header>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag tag-red">Impacto Social Directo</span>
+          <h3>Salva vidas y genera confianza</h3>
+          <p>Reduce minutos decisivos en emergencias médicas, incendios, accidentes en Troncal 5 y hechos delictivos, brindando a las familias torbenses un canal moderno y directo de auxilio.</p>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-blue">Gobernanza Basada en Datos</span>
+          <h3>Control real y rendición de cuentas</h3>
+          <p>La Primera Autoridad Municipal cuenta con cifras auditables de respuesta por organismo y mapas de calor para priorizar alumbrado, patrullaje, drenajes y obras preventivas.</p>
+        </div>
+
+        <div class="card">
+          <span class="tag tag-green">Liderazgo e Innovación</span>
+          <h3>Municipio pionero en el Táchira</h3>
+          <p>Posiciona a la Alcaldía del Municipio Torbes a la vanguardia tecnológica regional con una inversión sumamente accesible y un sistema propio, escalable y sostenible.</p>
+        </div>
+      </div>
+
+      <div class="card-dark" style="flex: 1; display: grid; grid-template-columns: 1.4fr 0.6fr; align-items: center; gap: 24px; padding: 24px 28px;">
+        <div>
+          <span class="tag tag-amber">Próximo Paso Inmediato</span>
+          <h3 style="font-size: 20px; margin-bottom: 10px;">Demostración en vivo disponible hoy mismo</h3>
+          <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 14px;">
+            El prototipo funcional de <strong>Emergencias Torbes</strong> ya está construido con los 4 organismos reales del municipio, sus escudos oficiales, el mapa interactivo de Torbes, el Panel de Supervisión y la Sala Situacional en pantalla completa.
+          </p>
+          <p style="font-size: 12.5px; color: #f8fafc; font-weight: 700;">
+            Solicitamos una reunión de 15 minutos con la Ciudadana Alcaldesa y los directores de Protección Civil y Policía Municipal para realizar una prueba en tiempo real y definir la fase piloto.
+          </p>
+        </div>
+        <div style="background:#ffffff; border-radius:18px; padding:16px; text-align:center;">
+          <img src="../public/logos/pwa_icon.png" alt="App Emergencias Torbes" style="width:110px; height:110px; border-radius:22px; margin-bottom:8px;" />
+          <div style="font-size:13px; font-weight:900; color:#0f172a;">EMERGENCIAS TORBES</div>
+          <div style="font-size:10.5px; color:#64748b; font-weight:600;">Alerta Directa · Municipio Torbes</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slide-footer">
+      <span><strong>Emergencias Torbes</strong> · Propuesta presentada a la Alcaldía del Municipio Torbes, Estado Táchira</span>
+      <span>Repositorio: github.com/dennylagos-ship-it/emergencias-torbes</span>
+    </footer>
+  </section>
+
+</body>
+</html>

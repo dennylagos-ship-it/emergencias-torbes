@@ -198,12 +198,19 @@ export const SupervisorDashboard: React.FC = () => {
       'Estado',
       'Primera_Respuesta_Min',
       'Unidades',
-      'Ultimo_Mensaje',
+      'Observaciones_Atencion',
     ];
     const rows = summary.reports.map((rep) => {
       const respMin = getFirstResponseMinutes(rep, effectiveScope);
       const units = Object.values(rep.assignedUnits).filter(Boolean).join(' / ');
-      const lastNote = rep.updates[0]?.note || '';
+      const obsList = rep.agencyObservations
+        ? Object.entries(rep.agencyObservations)
+            .filter(([aId]) => (effectiveScope === 'all' ? true : aId === effectiveScope))
+            .map(([, val]) => val)
+            .filter(Boolean)
+            .join(' | ')
+        : '';
+      const lastNote = obsList || rep.updates[0]?.note || '';
       return [
         rep.code,
         new Date(rep.createdAt).toLocaleString('es-VE'),
@@ -710,7 +717,7 @@ export const SupervisorDashboard: React.FC = () => {
                   <th className="px-4 py-3">Emergencia y Sector</th>
                   <th className="px-4 py-3">1ª Respuesta</th>
                   <th className="px-4 py-3">Estado</th>
-                  <th className="px-4 py-3">Unidad / Última Respuesta</th>
+                  <th className="px-4 py-3">Unidad / Observaciones de Atención</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -781,7 +788,21 @@ export const SupervisorDashboard: React.FC = () => {
                         </span>
                       </td>
                       <td className="max-w-xs px-4 py-3">
-                        {lastUpdate ? (
+                        {rep.agencyObservations &&
+                        Object.values(rep.agencyObservations).filter(Boolean).length > 0 ? (
+                          <div>
+                            {lastUpdate?.unit && (
+                              <span className="mr-1.5 rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">
+                                {lastUpdate.unit}
+                              </span>
+                            )}
+                            <span className="font-medium text-slate-700">
+                              {effectiveScope === 'all'
+                                ? Object.values(rep.agencyObservations).filter(Boolean).join(' · ')
+                                : rep.agencyObservations[effectiveScope] || lastUpdate?.note}
+                            </span>
+                          </div>
+                        ) : lastUpdate ? (
                           <div>
                             {lastUpdate.unit && (
                               <span className="mr-1.5 rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">
