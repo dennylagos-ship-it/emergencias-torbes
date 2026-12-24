@@ -708,7 +708,73 @@ export const SupervisorDashboard: React.FC = () => {
             </p>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Card View (< md) */}
+          <div className="divide-y divide-slate-100 md:hidden">
+            {summary?.reports.map((rep) => {
+              const respMin = getFirstResponseMinutes(rep, effectiveScope);
+              const st =
+                effectiveScope === 'all'
+                  ? rep.status
+                  : rep.agencyStatuses[effectiveScope] || rep.status;
+              const obsText =
+                rep.agencyObservations &&
+                Object.values(rep.agencyObservations).filter(Boolean).length > 0
+                  ? effectiveScope === 'all'
+                    ? Object.values(rep.agencyObservations).filter(Boolean).join(' · ')
+                    : rep.agencyObservations[effectiveScope]
+                  : rep.updates[0]?.note;
+              return (
+                <div
+                  key={rep.id}
+                  onClick={() => setSelectedReportId(rep.id)}
+                  className="space-y-2 p-4 active:bg-slate-50"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-extrabold text-slate-900">{rep.code}</span>
+                      <span
+                        className={`rounded px-1.5 py-0.5 text-[9px] font-bold uppercase ${
+                          PRIORITY_META[rep.priority].color
+                        }`}
+                      >
+                        {rep.priority}
+                      </span>
+                    </div>
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${STATUS_META[st].color}`}
+                    >
+                      {STATUS_META[st].label}
+                    </span>
+                  </div>
+                  <p className="text-xs font-bold text-slate-800">{rep.category}</p>
+                  <p className="text-[11px] text-slate-500">
+                    {rep.sector} · 1ª resp.:{' '}
+                    <strong className={respMin !== null ? 'text-emerald-700' : 'text-red-600'}>
+                      {respMin !== null ? `${respMin} min` : 'Sin respuesta'}
+                    </strong>
+                  </p>
+                  <div className="flex flex-wrap gap-1">
+                    {rep.agencies.map((aId) => (
+                      <span
+                        key={aId}
+                        className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${AGENCIES[aId].badgeClass}`}
+                      >
+                        {AGENCIES[aId].shortName}
+                      </span>
+                    ))}
+                  </div>
+                  {obsText && (
+                    <p className="rounded-lg bg-slate-50 p-2 text-[11px] text-slate-600">
+                      {obsText}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Desktop & Tablet Table View (md+) */}
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 <tr>

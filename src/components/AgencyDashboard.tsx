@@ -694,12 +694,12 @@ export const AgencyDashboard: React.FC = () => {
                     />
                   </div>
 
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                     <button
                       type="button"
                       disabled={actionLoading}
                       onClick={() => handleStatusUpdate('recibida')}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2.5 text-xs font-bold text-slate-950 hover:bg-amber-400 disabled:opacity-50 sm:px-3.5 sm:py-2"
                     >
                       1. Recepción
                     </button>
@@ -707,36 +707,36 @@ export const AgencyDashboard: React.FC = () => {
                       type="button"
                       disabled={actionLoading}
                       onClick={() => handleStatusUpdate('en_camino')}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-500 disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3 py-2.5 text-xs font-bold text-white hover:bg-blue-500 disabled:opacity-50 sm:px-3.5 sm:py-2"
                     >
-                      <Truck className="h-3.5 w-3.5" />
-                      2. Despacho de Unidad
+                      <Truck className="h-3.5 w-3.5 shrink-0" />
+                      2. Despacho
                     </button>
                     <button
                       type="button"
                       disabled={actionLoading}
                       onClick={() => handleStatusUpdate('en_sitio')}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-500 disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2.5 text-xs font-bold text-white hover:bg-indigo-500 disabled:opacity-50 sm:px-3.5 sm:py-2"
                     >
-                      <MapPin className="h-3.5 w-3.5" />
-                      3. Llegada al Sitio
+                      <MapPin className="h-3.5 w-3.5 shrink-0" />
+                      3. En Sitio
                     </button>
                     <button
                       type="button"
                       disabled={actionLoading}
                       onClick={() => handleStatusUpdate('atendida')}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500 disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2.5 text-xs font-bold text-white hover:bg-emerald-500 disabled:opacity-50 sm:px-3.5 sm:py-2"
                     >
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      4. Culminación del Procedimiento
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                      4. Culminación
                     </button>
                     <button
                       type="button"
                       disabled={actionLoading}
                       onClick={() => handleStatusUpdate('falsa_alarma')}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-bold text-slate-300 hover:bg-red-900/50 hover:text-red-200 disabled:opacity-50"
+                      className="col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-300 hover:bg-red-900/50 hover:text-red-200 disabled:opacity-50 sm:col-span-1 sm:px-3.5"
                     >
-                      <AlertOctagon className="h-3.5 w-3.5" />
+                      <AlertOctagon className="h-3.5 w-3.5 shrink-0" />
                       Falsa Alarma
                     </button>
                   </div>

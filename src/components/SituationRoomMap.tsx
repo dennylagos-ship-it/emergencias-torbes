@@ -57,7 +57,9 @@ export const SituationRoomMap: React.FC = () => {
   const [onlyActive, setOnlyActive] = useState(true);
   const [reports, setReports] = useState<EmergencyReport[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [showSidebar, setShowSidebar] = useState(true);
+  const [showSidebar, setShowSidebar] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
+  );
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [nowStr, setNowStr] = useState(() =>
@@ -389,17 +391,31 @@ export const SituationRoomMap: React.FC = () => {
           )}
         </div>
 
-        {/* Collapsible Live Feed Sidebar */}
+        {/* Collapsible Live Feed Sidebar (drawer overlay on mobile/tablet, side panel on desktop) */}
         {showSidebar && (
-          <aside className="z-20 flex w-80 shrink-0 flex-col border-l border-slate-800 bg-slate-950/95 sm:w-96">
-            <div className="border-b border-slate-800 px-4 py-3">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
-                Incidentes en Pantalla ({visibleReports.length})
-              </p>
-              <p className="text-[11px] text-slate-500">
-                Haz clic en una alerta para centrar el mapa
-              </p>
-            </div>
+          <>
+            <div
+              onClick={() => setShowSidebar(false)}
+              className="fixed inset-0 z-30 bg-slate-950/50 backdrop-blur-[1px] lg:hidden"
+            />
+            <aside className="fixed inset-y-0 right-0 z-40 flex w-[86vw] max-w-sm shrink-0 flex-col border-l border-slate-800 bg-slate-950/98 shadow-2xl lg:static lg:z-20 lg:w-96 lg:shadow-none">
+              <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
+                    Incidentes en Pantalla ({visibleReports.length})
+                  </p>
+                  <p className="text-[11px] text-slate-500">
+                    Toca una alerta para centrar el mapa
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowSidebar(false)}
+                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
 
             <div className="flex-1 space-y-2.5 overflow-y-auto p-3">
               {visibleReports.length === 0 ? (
@@ -417,7 +433,10 @@ export const SituationRoomMap: React.FC = () => {
                     <button
                       key={rep.id}
                       type="button"
-                      onClick={() => setSelectedId(rep.id)}
+                      onClick={() => {
+                        setSelectedId(rep.id);
+                        if (window.innerWidth < 1024) setShowSidebar(false);
+                      }}
                       className={`w-full rounded-2xl border p-3 text-left transition ${
                         isSel
                           ? 'border-amber-400 bg-slate-800/90 shadow-lg'
@@ -467,6 +486,7 @@ export const SituationRoomMap: React.FC = () => {
               )}
             </div>
           </aside>
+          </>
         )}
       </div>
     </div>

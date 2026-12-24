@@ -534,7 +534,7 @@ export const CitizenView: React.FC = () => {
             </label>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
             {AGENCY_LIST.map((ag) => {
               const isSelected = selectedAgencies.includes(ag.id);
               return (
@@ -542,25 +542,25 @@ export const CitizenView: React.FC = () => {
                   key={ag.id}
                   type="button"
                   onClick={() => toggleAgency(ag.id)}
-                  className={`relative flex flex-col items-start rounded-2xl border-2 p-3.5 text-left transition-all ${
+                  className={`relative flex flex-col items-start rounded-2xl border-2 p-3 text-left transition-all sm:p-3.5 ${
                     isSelected
                       ? `${ag.borderClass} bg-slate-900 text-white shadow-md`
                       : 'border-slate-200 bg-slate-50/70 text-slate-800 hover:border-slate-300 hover:bg-white'
                   }`}
                 >
                   {isSelected && (
-                    <CheckCircle2 className="absolute right-3 top-3 h-5 w-5 text-emerald-400" />
+                    <CheckCircle2 className="absolute right-2.5 top-2.5 h-4 w-4 text-emerald-400 sm:right-3 sm:top-3 sm:h-5 sm:w-5" />
                   )}
-                  <div className="mb-2.5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200/80">
+                  <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-white p-1 shadow-sm ring-1 ring-slate-200/80 sm:mb-2.5 sm:h-14 sm:w-14 sm:p-1.5">
                     <img
                       src={ag.logoUrl}
                       alt={`Logo ${ag.name}`}
                       className="h-full w-full object-contain"
                     />
                   </div>
-                  <span className="text-sm font-bold leading-tight">{ag.shortName}</span>
+                  <span className="text-xs font-bold leading-tight sm:text-sm">{ag.shortName}</span>
                   <span
-                    className={`mt-1 text-[11px] leading-snug ${
+                    className={`mt-1 text-[10px] leading-snug sm:text-[11px] ${
                       isSelected ? 'text-slate-300' : 'text-slate-500'
                     }`}
                   >
@@ -764,16 +764,16 @@ export const CitizenView: React.FC = () => {
         )}
 
         {/* SOS Trigger Button */}
-        <div className="sticky bottom-3 z-20 space-y-2 rounded-2xl bg-white/95 p-3 shadow-xl ring-1 ring-slate-200 backdrop-blur-sm">
+        <div className="sticky bottom-2 z-20 space-y-2 rounded-2xl bg-white/95 p-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))] shadow-xl ring-1 ring-slate-200 backdrop-blur-sm sm:bottom-3 sm:p-3">
           {countdown !== null ? (
-            <div className="flex items-center justify-between gap-3 rounded-xl bg-red-600 px-4 py-3 text-white">
-              <div className="flex items-center gap-3">
-                <Clock className="h-6 w-6 animate-spin" />
+            <div className="flex items-center justify-between gap-3 rounded-xl bg-red-600 px-3.5 py-3 text-white sm:px-4">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <Clock className="h-5 w-5 shrink-0 animate-spin sm:h-6 sm:w-6" />
                 <div>
-                  <p className="text-sm font-bold">
+                  <p className="text-xs font-bold sm:text-sm">
                     Enviando alerta en {countdown}...
                   </p>
-                  <p className="text-xs text-red-100">
+                  <p className="text-[11px] text-red-100 sm:text-xs">
                     Destino: {selectedAgencies.map((a) => AGENCIES[a].shortName).join(' + ')}
                   </p>
                 </div>
@@ -781,30 +781,32 @@ export const CitizenView: React.FC = () => {
               <button
                 type="button"
                 onClick={cancelCountdown}
-                className="rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-red-700 hover:bg-red-50"
+                className="shrink-0 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-red-700 hover:bg-red-50 sm:px-4"
               >
                 CANCELAR
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2 sm:gap-2.5">
               <button
                 type="button"
                 disabled={submitting}
                 onClick={startSosCountdown}
-                className="sos-pulse flex flex-1 items-center justify-center gap-2.5 rounded-xl bg-red-600 px-5 py-4 text-base font-extrabold text-white shadow-lg transition hover:bg-red-700 disabled:opacity-60"
+                className="sos-pulse flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-600 px-3.5 py-3.5 text-xs font-extrabold text-white shadow-lg transition hover:bg-red-700 disabled:opacity-60 sm:gap-2.5 sm:px-5 sm:py-4 sm:text-base"
               >
-                <Send className="h-5 w-5" />
-                {submitting
-                  ? 'ENVIANDO ALERTA...'
-                  : `ENVIAR ALERTA A ${selectedAgencies
-                      .map((a) => AGENCIES[a].shortName.toUpperCase())
-                      .join(' + ')}`}
+                <Send className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
+                <span className="line-clamp-2 text-center leading-tight">
+                  {submitting
+                    ? 'ENVIANDO ALERTA...'
+                    : `ENVIAR ALERTA A ${selectedAgencies
+                        .map((a) => AGENCIES[a].shortName.toUpperCase())
+                        .join(' + ')}`}
+                </span>
               </button>
               <a
                 href="tel:911"
                 title="Llamada directa de respaldo 911"
-                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-slate-900 text-white hover:bg-slate-800"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-slate-900 text-white hover:bg-slate-800 sm:h-14 sm:w-14"
               >
                 <PhoneCall className="h-5 w-5" />
               </a>
